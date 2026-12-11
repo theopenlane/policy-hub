@@ -10,6 +10,63 @@ satisfies:
     - CC6.6
 tags:
     - security
+variables:
+  - key: incident_report_instructions
+    question: "How should staff report security incidents?"
+    hint: "how to and where to send incident reports, e.g., sending an email to: help@&lt;Company Domain&gt;.com"
+    type: text
+    default: "emailing the security team"
+  - key: incident_report_method
+    question: "What channel are incident reports sent through?"
+    hint: "incident report communication method, e.g., email"
+    type: text
+    default: "email"
+  - key: anonymous_report_channel
+    question: "How can staff report concerns anonymously?"
+    hint: "anonymous report mechanism, e.g., a whistleblower service"
+    type: text
+    default: "a whistleblower service"
+  - key: screen_lock_minutes
+    question: "After how many minutes of inactivity must devices lock?"
+    hint: "screen lock timeout, e.g., 5"
+    type: select
+    options:
+      - "5"
+      - "10"
+      - "15"
+    default: "5"
+  - key: device_theft_contact
+    question: "Who receives reports of lost or stolen devices?"
+    hint: "role/team responsible for receiving mobile device theft reports, e.g., {{company_name}}’s IT Department"
+    type: text
+    default: "the IT Department"
+  - key: file_sharing_system
+    question: "Which file sharing system is used for business files?"
+    hint: "company file sharing system, e.g., Google Drive"
+    type: text
+    default: "the company file share"
+  - key: remote_work_rules
+    question: "Do office rules such as clear desk apply when working remotely?"
+    type: boolean
+    default: true
+  - key: uses_vpn
+    question: "Do you require a VPN?"
+    type: boolean
+    default: true
+  - key: admin_home_network
+    question: "Must system administrators use a dedicated home network?"
+    type: boolean
+    default: true
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of exceptions to this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "person who should receive reports of violations of this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
 ---
 
 ## Overview
@@ -34,9 +91,9 @@ This policy applies to employees, contractors, consultants, temporaries, and oth
 
 ## Security Incident Reporting
 
-All users are required to report known or suspected security events or incidents, including policy violations and observed security weaknesses. Incidents shall be reported immediately or as soon as possible by &lt;how to and where to send incident reports, e.g., sending an email to: help@&lt;Company Domain&gt;.com&gt;.
+All users are required to report known or suspected security events or incidents, including policy violations and observed security weaknesses. Incidents shall be reported immediately or as soon as possible by {{incident_report_instructions}}.
 
-In your &lt;incident report communication method, e.g., email&gt;  please describe the incident or observation along with any relevant details.
+In your {{incident_report_method}} please describe the incident or observation along with any relevant details.
 
 ## Whistleblower Anonymous Fraud Reporting
 
@@ -44,7 +101,7 @@ Our Whistleblower Policy is intended to encourage and enable employees and other
 
 It is contrary to our values for anyone to retaliate against any employee or who in good faith reports an ethics violation, or a suspected violation of law, such as a complaint of discrimination, or suspected fraud, or suspected violation of any regulation. An employee who retaliates against someone who has reported a violation in good faith is subject to discipline up to and including termination of employment.
 
-Anonymous reports may be submitted via &lt;anonymous report mechanism (e.g. whistleblower service&gt;).
+Anonymous reports may be submitted via {{anonymous_report_channel}}.
 
 ## Mobile Device Policy
 
@@ -54,9 +111,9 @@ System level and user level passwords must comply with the Access Control Policy
 
 All end-user, personal (BYOD) or company owned devices used to access {{company_name}} information systems (i.e. email) must adhere to the following rules and requirements:
 
-* Devices must be locked with a password (or equivalent control such as biometric) protected screensaver or screen lock after &lt;screensaver lock requirement, e.g., 5 minutes of non-use&gt;
+* Devices must be locked with a password (or equivalent control such as biometric) protected screensaver or screen lock after {{screen_lock_minutes}} minutes of non-use
 * Devices must be locked whenever left unattended
-* Users must report any suspected misuse or theft of a mobile device immediately to &lt;role/team responsible for receiving mobile device theft reports, e.g.,  {{company_name}}’s IT Department&gt;
+* Users must report any suspected misuse or theft of a mobile device immediately to {{device_theft_contact}}
 * Confidential information must not be stored on mobile devices or USB drives (this does not apply to business contact information, e.g., names, phone numbers, and email addresses)
 * Any mobile device used to access company resources (such as file shares and email) must not be shared with any other person
 * Upon termination users agree to return all company owned devices and delete all company information and accounts from any personal devices
@@ -69,22 +126,30 @@ Users shall not leave confidential materials unsecured on their desk or workspac
 
 Remote working refers to any situation where organizational personnel operate from locations outside the office. This includes teleworking, telecommuting, flexible workplace, virtual work environments, and remote maintenance. Laptops and other computer resources that are used to access the {{company_name}} network must conform to the security requirements outlined in {{company_name}}’s Information Security Policies and adhere to the following standards:
 
+{{#if remote_work_rules}}
 * [Optional] Company rules shall be followed while working remote including clear desk protocols, printing, disposal of assets, and information security event reporting to prevent mishandling or accidental exposure of sensitive information.
+{{/if}}
 * To ensure mobile devices do not connect a compromised device to the company network, Antivirus policies require the use and enforcement of client-side antivirus software
 * Antivirus software must be configured to detect and prevent or quarantine malicious software, perform periodic system scans, and have automatic updates enabled
+{{#if uses_vpn}}
 * [Optional] Mandate the use of VPN when transmitting confidential information over public Wi-Fi to prevent potential eavesdropping or man-in-the-middle attacks.
+{{/if}}
 * When working from a home network, ensure that the default wifi settings are changed, such as name, password and admin access
+{{#if admin_home_network}}
 * [Optional - Delete if not relevant to your team] For system administrator, it is advised to set up a work specific network with strong WPA3 encryption or at least WPA2 with Robust password, together with, if supported, setting up a dedicated VLAN. Additionally, WPS (Wi-Fi Protected Setup) and UPnP (Universal Plug and Play) should be disabled if not specifically required.
+{{/if}}
 * Users must not connect to any outside network without a secure, up-to-date software firewall configured on the mobile computer
 * Users are prohibited from changing or disabling any organizational security controls such as personal firewalls, antivirus software on systems used to access {{company_name}} resources
 * Use of remote access software and/or services (e.g., VPN client) is allowable as long as it is provided by the company and configured for multifactor authentication (MFA)
 * Unauthorized remote access technologies may not be used or installed on any {{company_name}} system
+{{#if uses_vpn}}
 * Users shall use a VPN when transmitting confidential information on public Wi-Fi
+{{/if}}
 * If you access from a public computer (e.g., from a business center, hotel, etc.), log out of the session and don’t save anything. Don’t check “remember me”, collect all printed materials and do not download files to a non-{{company_name}} controlled system
 
 ## Acceptable Use Policy
 
-{{company_name}} proprietary and customer information stored on electronic and computing devices, whether owned or leased by {{company_name}}, the employee or a third party, remains the sole property of {{company_name}} for the purposes of this policy.  Employees and contractors must ensure through legal or technical means that proprietary information is protected in accordance with the Data Management Policy <sup>4</sup>. The use of &lt;company file sharing system, e.g., Google Drive&gt;  for business file storage is required for users of laptops or company issued devices. Storing important documents on the file share is how you “backup” your laptop.
+{{company_name}} proprietary and customer information stored on electronic and computing devices, whether owned or leased by {{company_name}}, the employee or a third party, remains the sole property of {{company_name}} for the purposes of this policy.  Employees and contractors must ensure through legal or technical means that proprietary information is protected in accordance with the Data Management Policy <sup>4</sup>. The use of {{file_sharing_system}} for business file storage is required for users of laptops or company issued devices. Storing important documents on the file share is how you “backup” your laptop.
 
 You have a responsibility to promptly report the theft, loss, or unauthorized disclosure of {{company_name}} proprietary information or equipment. You may access, use or share {{company_name}} proprietary information only to the extent it is authorized and necessary to fulfill your assigned job duties. Employees are responsible for exercising good judgment regarding the reasonableness of personal use of company-provided devices.
 
@@ -152,11 +217,11 @@ Personnel are responsible for reading and complying with all policies relevant t
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;approver of exceptions to this policy, e.g., IT Manager&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;person who should receive reports of violations of this policy, e.g., IT Manager&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 <hr />
 

@@ -9,6 +9,39 @@ satisfies:
     - CC7.2
 tags:
     - security
+variables:
+  - key: incident_response_team
+    question: "Who should compromised passwords be escalated to?"
+    hint: "IR Team"
+    type: text
+    default: "the Incident Response Team"
+  - key: access_review_frequency
+    question: "How often are user access rights reviewed?"
+    hint: "frequency of access reviews, e.g., quarterly"
+    type: select
+    options:
+      - "monthly"
+      - "quarterly"
+      - "semiannual"
+      - "yearly"
+    default: "quarterly"
+  - key: access_removal_hours
+    question: "Within how many business hours is access removed after termination?"
+    hint: "hours to remove access, e.g., 24"
+    type: select
+    options:
+      - "24"
+      - "48"
+      - "72"
+    default: "24"
+  - key: time_bound_privileged_access
+    question: "Do you grant privileged access only for the duration of a task?"
+    type: boolean
+    default: true
+  - key: separate_admin_identities
+    question: "Do privileged users keep separate identities for admin work?"
+    type: boolean
+    default: true
 ---
 
 ## Purpose
@@ -52,7 +85,7 @@ Customers must not be able to set or influence external IDs. When the external I
 
 ## User Access Management
 
-{{company_name}} requires that all personnel have a unique user identifier for system access, and that user credentials and passwords are not shared between multiple personnel. Users with multiple levels of access (e.g. administrators) should be given separate accounts for normal system use and for administrative functions wherever feasible. Root, service, and administrator accounts may use a password management system to share passwords for business continuity purposes only. Administrators shall only use shared administrative accounts as needed. If a password is compromised or suspected of compromise the incident should be escalated to &lt;IR Team&gt;  immediately and the password must be changed.
+{{company_name}} requires that all personnel have a unique user identifier for system access, and that user credentials and passwords are not shared between multiple personnel. Users with multiple levels of access (e.g. administrators) should be given separate accounts for normal system use and for administrative functions wherever feasible. Root, service, and administrator accounts may use a password management system to share passwords for business continuity purposes only. Administrators shall only use shared administrative accounts as needed. If a password is compromised or suspected of compromise the incident should be escalated to {{incident_response_team}} immediately and the password must be changed.
 
 ### User Registration and Deregistration
 
@@ -79,19 +112,23 @@ User IDs shall be promptly disabled or removed when users leave the organization
 * Maintain Authorization Protocols: maintain records of all privileged access allocations.
 * Enforce Strong Authentication: Require MFA for all privileged access.
 * Prevent Generic Admin ID Usage: prevent the usage of generic administrative user IDs
+{{#if time_bound_privileged_access}}
 * [Optional depending on Context] Adopt Time-Bound Access Protocols: Grant privileged access only for the necessary duration required to accomplish specific tasks and revoke once the task is completed.
+{{/if}}
 * Ensure Logging and Auditing: Log all privileged logins and activity
+{{#if separate_admin_identities}}
 * [Optional depending on Context] Uphold Distinct and Separate Identities: Preserve distinct identities for privileged access rights and ensure such identities are neither shared among multiple users nor used for routine, non-administrative tasks.
+{{/if}}
 
 ### User Access Reviews
 
-Administrators shall perform access rights reviews of user, administrator, and service accounts on a {{frequency}} basis to verify that user access is limited to systems that are required for their job function. Access reviews shall be documented.
+Administrators shall perform access rights reviews of user, administrator, and service accounts on a {{access_review_frequency}} basis to verify that user access is limited to systems that are required for their job function. Access reviews shall be documented.
 
 Access reviews may include group membership as well as evaluations of any specific or exception-based permission. Access rights shall also be reviewed as part of any job role change, including promotion, demotion, or transfer within the company.
 
 ### Removal & Adjustment of Access Rights
 
-The access rights of all users shall be promptly removed upon termination of their employment or contract, or when rights are no longer needed due to a change in job function or role. The maximum allowable time period for access termination is {{time}} business hours.
+The access rights of all users shall be promptly removed upon termination of their employment or contract, or when rights are no longer needed due to a change in job function or role. The maximum allowable time period for access termination is {{access_removal_hours}} business hours.
 
 ### Access Provisioning, Deprovisioning, and Change Procedure
 

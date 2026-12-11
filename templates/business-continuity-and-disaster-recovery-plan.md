@@ -7,6 +7,32 @@ satisfies:
     - A1.3
 tags:
     - availability
+variables:
+  - key: hosting_provider
+    question: "Who hosts your production environment?"
+    hint: "production hosting service provider, e.g., AWS"
+    type: text
+    default: "AWS"
+  - key: bcdr_response_lead
+    question: "Who leads the response to a hosting provider outage?"
+    hint: "driver of the response, e.g., VP of Global Support"
+    type: text
+    default: "VP of Global Support"
+  - key: bcdr_response_support
+    question: "Who supports the response lead?"
+    hint: "assistants for the response, e.g., IT Manager and executive staff"
+    type: text
+    default: "IT Manager and executive staff"
+  - key: communication_channels
+    question: "Which channels does the team communicate over?"
+    hint: "list your company’s regular communication channels, e.g., Slack, email, phone and online meeting tools"
+    type: text
+    default: "Slack, email, phone and online meeting tools"
+  - key: headquarters_location
+    question: "Where is your headquarters?"
+    hint: "describe the location of your company’s headquarters, e.g., San Francisco, CA"
+    type: text
+    default: "headquarters"
 ---
 
 ## Purpose
@@ -19,10 +45,10 @@ All {{company_name}} IT systems that are business critical. This policy applies 
 
 The following scenarios are excluded from the BC/DR plan scope <sup>3</sup>:
 
-* Loss of availability for a production hosting service provider (i.e., &lt;production hosting service provider, e.g., AWS&gt; )
+* Loss of availability for a production hosting service provider (i.e., {{hosting_provider}})
 * Loss of availability of {{company_name}} satellite offices (these will be considered incidents)
 
-In the event of a loss of availability of a hosting service provider, the &lt;driver of the response, e.g., VP of Global Support&gt;  will confer with the &lt;assistants for the response, e.g., IT Manager and executive staff&gt;  to determine an appropriate response strategy <sup>4</sup>.
+In the event of a loss of availability of a hosting service provider, the {{bcdr_response_lead}} will confer with the {{bcdr_response_support}} to determine an appropriate response strategy <sup>4</sup>.
 
 ## Policy
 
@@ -42,7 +68,7 @@ If the {{company_name}} office becomes unavailable due to a disaster, all staff 
 
 Executive staff and senior managers should be notified of any disaster affecting {{company_name}} facilities or operations.
 
-Communications shall take place over any available regular channels including &lt;list your company’s regular communication channels, e.g., Slack, email, phone and online meeting tools&gt; .
+Communications shall take place over any available regular channels including {{communication_channels}}.
 
 Key contacts shall be maintained on the on-call schedule and key contacts: &lt;link to wiki page that lists out key contacts&gt;  <sup>6</sup>
 
@@ -75,7 +101,7 @@ Strategy for maintaining continuity of services can be seen in the following tab
 
 #### Plan Activation
 
-This BC/DR shall be automatically activated in the event of the loss or unavailability of the {{company_name}} office, or a natural disaster (i.e., severe weather, regional power outage, earthquake) affecting the larger &lt;describe the location of your company’s headquarters, e.g., San Francisco, CA&gt; region.
+This BC/DR shall be automatically activated in the event of the loss or unavailability of the {{company_name}} office, or a natural disaster (i.e., severe weather, regional power outage, earthquake) affecting the larger {{headquarters_location}} region.
 
 ## Appendix A – Business Continuity Procedures by Scenario <sup>10</sup>
 

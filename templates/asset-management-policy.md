@@ -7,6 +7,17 @@ satisfies:
     - CC6.5
 tags:
     - security
+variables:
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of requests for an exception to this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "recipient of reports of violations of this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
 ---
 
 ## Purpose
@@ -61,11 +72,11 @@ Any physical assets owned by customers shall be promptly returned to the custome
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;approver of requests for an exception to this policy, e.g., IT Manager&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;recipient of reports of violations of this policy, e.g., IT Manager&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 <hr />
 
