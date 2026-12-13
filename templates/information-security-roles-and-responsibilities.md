@@ -9,6 +9,17 @@ satisfies:
     - CC7.2
 tags:
     - security
+variables:
+  - key: compliance_owner
+    question: "Who measures compliance with this policy?"
+    hint: "role responsible for measuring compliance, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of exceptions to this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
 ---
 
 ## Statement of Policy
@@ -44,7 +55,7 @@ The audience for this policy includes all {{company_name}} employees and contrac
 
 ## Policy Compliance
 
-The &lt;role responsible for measuring compliance, e.g., IT Manager&gt;  will measure the compliance to this policy through various methods, including, but not limited to—reports, internal/external audits, and feedback to the policy owner. Exceptions to the policy must be approved by the &lt;approver of exceptions to this policy, e.g., IT Manager&gt;  in advance. Non-compliance will be addressed with management and Human Resources and can result in disciplinary action in accordance with company procedures up to and including termination of employment.
+The {{compliance_owner}} will measure the compliance to this policy through various methods, including, but not limited to—reports, internal/external audits, and feedback to the policy owner. Exceptions to the policy must be approved by the {{exception_approver}} in advance. Non-compliance will be addressed with management and Human Resources and can result in disciplinary action in accordance with company procedures up to and including termination of employment.
 
 <hr />
 

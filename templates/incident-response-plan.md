@@ -10,6 +10,87 @@ satisfies:
     - CC7.5
 tags:
     - security
+variables:
+  - key: incident_monitoring_team
+    question: "Who monitors incident tickets and assigns severity?"
+    hint: "Team or role responsible for monitoring reports of security incidents or events, e.g., {{company_name}} Support Team"
+    type: text
+    default: "{{company_name}} Support Team"
+  - key: p0_notify_team
+    question: "Which team is notified immediately about critical incidents?"
+    hint: "describe the role/team that should be immediately notified about P0 issues, e.g., IT and/or Engineering"
+    type: text
+    default: "IT and/or Engineering"
+  - key: p1_ticket_type
+    question: "What type of ticket is opened for high-severity incidents?"
+    hint: "type of ticket that should be created in the event of a P1 event or incident, e.g., support"
+    type: text
+    default: "support"
+  - key: p2_ticket_type
+    question: "What type of ticket is opened for medium and low severity incidents?"
+    hint: "type of ticket that should be created in the event of a P2/P3 event or incident, e.g., support"
+    type: text
+    default: "support"
+  - key: incident_notify_channel
+    question: "How are managers notified of high-severity incidents?"
+    hint: "channel for notifying the appropriate contact, e.g., email or Slack"
+    type: text
+    default: "email or Slack"
+  - key: incident_record_system
+    question: "Where are incidents documented?"
+    hint: "describe where this will be documented, e.g., the ServiceDesk or Salesforce ticket system"
+    type: text
+    default: "the ticketing system"
+  - key: rca_reviewer
+    question: "Who reviews root cause analyses?"
+    hint: "reviewer of root cause analysis decider of requirement for a post-mortem, e.g., VP of Support, VP of Engineering, and/or the IT Manager"
+    type: text
+    default: "VP of Engineering and/or the IT Manager"
+  - key: sensitive_incident_contact
+    question: "Who handles incidents involving insiders?"
+    hint: "direct contact for sensitive information, e.g., HR or the CEO"
+    type: text
+    default: "HR or the CEO"
+  - key: incident_comms_method
+    question: "How do incident responders communicate?"
+    hint: "communication method, e.g., Slack messaging"
+    type: text
+    default: "Slack messaging"
+  - key: incident_backup_comms
+    question: "What is the out-of-band backup channel?"
+    hint: "how changes to communication will be communicated if needed, e.g., cell phone"
+    type: text
+    default: "cell phone"
+  - key: breach_decider
+    question: "Who determines whether a breach occurred?"
+    hint: "who determines if a breach occurred, e.g., CEO and legal counsel in coordination with executive management"
+    type: text
+    default: "CEO and legal counsel in coordination with executive management"
+  - key: breach_notification_owner
+    question: "Who decides on breach notifications?"
+    hint: "CEO, Legal Department"
+    type: text
+    default: "CEO and Legal Department"
+  - key: ir_plan_review_frequency
+    question: "How often is the incident response plan reviewed and tested?"
+    hint: "how often the Incident Response Plan will be reviewed, e.g., annually"
+    type: select
+    options:
+      - "monthly"
+      - "quarterly"
+      - "semi-annually"
+      - "annually"
+    default: "annually"
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of exceptions to this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "receivers of policy violation reports, e.g., IT Manager or the CEO"
+    type: text
+    default: "IT Manager or the CEO"
 ---
 
 ## Purpose
@@ -38,7 +119,7 @@ Reporters should act as a good witness and behave as if they are reporting a cri
 
 ### Severity <sup>3</sup>
 
-&lt;Team or role responsible for monitoring reports of security incidents or events, e.g., {{company_name}} Support Team&gt;  shall monitor incident and event tickets and shall assign a ticket severity based on the following categories.
+{{incident_monitoring_team}} shall monitor incident and event tickets and shall assign a ticket severity based on the following categories.
 
 #### P2/P3 - Low and Medium Severity
 
@@ -56,17 +137,17 @@ Critical issues relate to actively exploited risks and involve a malicious actor
 
 The incident escalation contacts can be found below in Appendix A <sup>5</sup>.
 
-*P0 - Critical Severity:* P0 issues require immediate notification to &lt;describe the role/team that should be immediately notified about P0 issues, e.g., IT and/or Engineering&gt;  management.
+*P0 - Critical Severity:* P0 issues require immediate notification to {{p0_notify_team}} management.
 
- *P1 - High Severity*: A &lt;type of ticket that should be created in the event of a P1 event or incident, e.g., support&gt;  ticket must be created and the appropriate manager (see P0 above) must also be notified via &lt;channel for notifying the appropriate contact, e.g., email or Slack&gt;  with a reference to the ticket number.
+ *P1 - High Severity*: A {{p1_ticket_type}} ticket must be created and the appropriate manager (see P0 above) must also be notified via {{incident_notify_channel}} with a reference to the ticket number.
 
-*P2/P3 - Medium and Low Severity*: A &lt;type of ticket that should be created in the event of a P2/P3 event or incident, e.g., support&gt;  ticket must be created and assigned to the appropriate department for response.
+*P2/P3 - Medium and Low Severity*: A {{p2_ticket_type}} ticket must be created and assigned to the appropriate department for response.
 
 ### Documentation <sup>6</sup>
 
-All reported security events, incidents, and response activities shall be documented and adequately protected in &lt;describe where this will be documented, e.g., the ServiceDesk or Salesforce ticket system&gt; .
+All reported security events, incidents, and response activities shall be documented and adequately protected in {{incident_record_system}}.
 
-A root cause analysis may be performed on all verified &lt;P0&gt;  security incidents. A root cause analysis report shall be documented and referenced in the incident ticket. The root cause analysis shall be reviewed by the &lt;reviewer of root cause analysis decider of requirement for a post-mortem, e.g., VP of Support, VP of Engineering, and/or the IT Manager&gt;  who shall determine if a post-mortem meeting will be called.
+A root cause analysis may be performed on all verified &lt;P0&gt;  security incidents. A root cause analysis report shall be documented and referenced in the incident ticket. The root cause analysis shall be reviewed by the {{rca_reviewer}} who shall determine if a post-mortem meeting will be called.
 
 ## Incident Response Process <sup>7</sup>
 
@@ -103,11 +184,11 @@ For critical issues, the response team will follow an iterative response process
 
 #### Internal Issues <sup>9</sup>
 
-Issues where the malicious actor is an internal employee, contractor, vendor, or partner requires sensitive handling. The incident manager shall contact &lt;direct contact for sensitive information, e.g., HR or the CEO&gt;  directly and will not discuss with other employees. These are critical issues where follow-up must occur.
+Issues where the malicious actor is an internal employee, contractor, vendor, or partner requires sensitive handling. The incident manager shall contact {{sensitive_incident_contact}} directly and will not discuss with other employees. These are critical issues where follow-up must occur.
 
 #### Compromised Communications <sup>10</sup>
 
-Incident responders must have &lt;communication method, e.g., Slack messaging&gt;  arranged before listing themselves as incident members. If there are IT communication risks, an out of band solution will be chosen, and communicated to incident responders via &lt;how changes to communication will be communicated if needed, e.g., cell phone&gt; .
+Incident responders must have {{incident_comms_method}} arranged before listing themselves as incident members. If there are IT communication risks, an out of band solution will be chosen, and communicated to incident responders via {{incident_backup_comms}}.
 
 #### Root Account Compromise <sup>11</sup>
 
@@ -120,9 +201,9 @@ If an AWS root account compromise is known or expected, refer to the playbook in
 * Incident response shall be performed according to this plan and any associated procedures.
 * All incidents shall be formally documented, and a documented root cause analysis shall be performed
 * Incident responders shall collect, store, and preserve incident-related evidence in accordance with industry guidance and best practices such as NIST SP 800-86 ‘Guide to Integrating Forensic Techniques into Incident Response’ <sup>12</sup>
-* Suspected and confirmed unauthorized access events shall be reviewed by the Incident Response Team. Breach determinations shall only be made by the &lt;who determines if a breach occurred, e.g., CEO and legal counsel in coordination with executive management&gt;
-* {{company_name}} shall promptly and properly notify customers, partners, users, affected parties, and regulatory agencies of relevant incidents or breaches in accordance with {{company_name}} policies, contractual commitments, and regulatory requirements, as determined by the &lt;CEO, Legal Department&gt;
-* This Incident Response Plan shall be reviewed and formally tested at least &lt;how often the Incident Response Plan will be reviewed, e.g., annually&gt; .  Results of IR plan testing activities including findings and lessons learned will be formally documented and maintained to support security, compliance and audit requirements
+* Suspected and confirmed unauthorized access events shall be reviewed by the Incident Response Team. Breach determinations shall only be made by the {{breach_decider}}
+* {{company_name}} shall promptly and properly notify customers, partners, users, affected parties, and regulatory agencies of relevant incidents or breaches in accordance with {{company_name}} policies, contractual commitments, and regulatory requirements, as determined by the {{breach_notification_owner}}
+* This Incident Response Plan shall be reviewed and formally tested at least {{ir_plan_review_frequency}}.  Results of IR plan testing activities including findings and lessons learned will be formally documented and maintained to support security, compliance and audit requirements
 
 ## External Communications and Breach Reporting
 
@@ -160,11 +241,11 @@ Every employee and user of any {{company_name}} information resources has respon
 
 ## Exceptions
 
-Requests for an exception to this Policy must be submitted to and authorized by the &lt;approver of exceptions to this policy, e.g., IT Manager&gt;  for approval. Exceptions shall be documented.
+Requests for an exception to this Policy must be submitted to and authorized by the {{exception_approver}} for approval. Exceptions shall be documented.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;receivers of policy violation reports, e.g., IT Manager or the CEO&gt; . Violations of this policy may result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy may result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 
 

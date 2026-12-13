@@ -11,6 +11,41 @@ satisfies:
     - CC6.6
 tags:
     - security
+variables:
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of requests for an exception to this policy, e.g., CFO"
+    type: text
+    default: "CFO"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "who should receive reports of violations to this policy, e.g., CFO"
+    type: text
+    default: "CFO"
+  - key: data_retention_owner
+    question: "Which team owns data retention and disposal?"
+    hint: "responsible party, e.g., Engineering Team"
+    type: text
+    default: "Engineering Team"
+  - key: customer_data_deletion_days
+    question: "Within how many days is customer data deleted after contract termination?"
+    hint: "days to delete customer data, e.g., 60"
+    type: select
+    options:
+      - "30"
+      - "60"
+      - "90"
+    default: "60"
+  - key: procedure_review_frequency
+    question: "How often is the retention procedure reviewed?"
+    hint: "frequency of procedure review, e.g., annually"
+    type: select
+    options:
+      - "monthly"
+      - "quarterly"
+      - "semi-annually"
+      - "annually"
+    default: "annually"
 ---
 
 ## Purpose
@@ -139,19 +174,19 @@ Under certain circumstances, {{company_name}} may become subject to legal procee
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;approver of requests for an exception to this policy, e.g., CFO&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;who should receive reports of violations to this policy, e.g., CFO&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 ## APPENDIX A – Internal Retention and Disposal Procedure <sup>17</sup>
 
-{{company_name}}’s &lt;responsible party, e.g., Engineering Team&gt;  is responsible for setting and enforcing the data retention and disposal procedures for {{company_name}} managed accounts and devices.
+{{company_name}}’s {{data_retention_owner}} is responsible for setting and enforcing the data retention and disposal procedures for {{company_name}} managed accounts and devices.
 
 **Customer Accounts:**
 
-1. Customer accounts and data shall be deleted within &lt;sixty (60)&gt;  days of contract termination through manual data deletion processes.
+1. Customer accounts and data shall be deleted within {{customer_data_deletion_days}} days of contract termination through manual data deletion processes.
 
 **Devices:**
 
@@ -163,7 +198,7 @@ Any known violations of this policy should be reported to the &lt;who should rec
 
 In cases where a device is damaged in a way that {{company_name}} cannot access the Recovery Partition to erase the drive, {{company_name}} may optionally decide to use an E-Waste service that includes data destruction with a certificate. {{company_name}} will keep certificates of destruction on record for one year. Physical destruction can be optional if it is verified that the device is encrypted with Full Disk Encryption, which would negate the risk of data recovery.
 
-Management will review this procedure at least &lt;frequency of procedure review, e.g., annually&gt; .
+Management will review this procedure at least {{procedure_review_frequency}}.
 
 ## APPENDIX B – Data Retention Matrix <sup>18</sup>
 

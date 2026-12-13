@@ -5,6 +5,17 @@ satisfies:
     - CC6.6
 tags:
     - security
+variables:
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "role responsible for approving exceptions to this policy, e.g., Chief Human Resource Officer (CHRO)"
+    type: text
+    default: "Chief Human Resource Officer (CHRO)"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "role responsible for receiving notifications of violations to this policy, e.g., CHRO"
+    type: text
+    default: "CHRO"
 ---
 
 ## Purpose
@@ -59,11 +70,11 @@ Employees and third-parties who violate {{company_name}} information security po
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;role responsible for approving exceptions to this policy, e.g., Chief Human Resource Officer (CHRO)&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;role responsible for receiving notifications of violations to this policy, e.g., CHRO&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company policies up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company policies up to and including termination of employment.
 
 <hr />
 

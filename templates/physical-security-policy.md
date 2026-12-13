@@ -5,6 +5,17 @@ satisfies:
     - CC6.4
 tags:
     - security
+variables:
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of requests for exceptions to this policy, e.g., CHRO"
+    type: text
+    default: "CHRO"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "receiver of reports of violations to this policy, e.g., CHRO"
+    type: text
+    default: "CHRO"
 ---
 
 ## Purpose
@@ -49,11 +60,11 @@ Suppliers, vendors, and third-parties shall comply with {{company_name}} physica
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;approver of requests for exceptions to this policy, e.g., CHRO&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;receiver of reports of violations to this policy, e.g., CHRO&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 <hr />
 

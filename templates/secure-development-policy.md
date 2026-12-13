@@ -10,6 +10,32 @@ satisfies:
     - CC8.1
 tags:
     - security
+variables:
+  - key: code_change_approver
+    question: "Who approves significant code changes?"
+    hint: "who can approve code changes, e.g., a developer or manager within the Review Board"
+    type: text
+    default: "a developer or manager within the Review Board"
+  - key: change_process_name
+    question: "What is your code check-in process called?"
+    hint: "name of process, e.g., Check In Process"
+    type: text
+    default: "Check In Process"
+  - key: customer_test_data_approver
+    question: "Who approves using customer data as test data?"
+    hint: "approver of use of customer data as test data, e.g., VP of Engineering"
+    type: text
+    default: "VP of Engineering"
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of exceptions to this policy, e.g., VP of Engineering"
+    type: text
+    default: "VP of Engineering"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "receiver of reported violations to this policy, e.g., VP of Engineering"
+    type: text
+    default: "VP of Engineering"
 ---
 
 ## Purpose
@@ -28,7 +54,7 @@ This policy describes the rules for the acquisition and development of software 
 
 Changes to systems within the development lifecycle shall be controlled by the use of formal change control procedures. Change control procedures and requirements are described in the {{company_name}} Operations Security Policy.
 
-Significant code changes must be reviewed and approved by &lt;who can approve code changes, e.g., a developer or manager within the Review Board&gt;  before being merged into any production branch in accordance with the &lt;name of process, e.g., Check In Process&gt;  found here: &lt;link to process outline in company wiki&gt;
+Significant code changes must be reviewed and approved by {{code_change_approver}} before being merged into any production branch in accordance with the {{change_process_name}} found here: &lt;link to process outline in company wiki&gt;
 
 Change control procedures shall ensure that development, testing and deployment of changes shall not be performed by a single individual without approval and oversight.
 
@@ -105,7 +131,7 @@ Prior to deploying code, a Release Checklist MUST be completed which includes a 
 
 ## Protection of Test Data
 
-Test data shall be selected carefully, protected and controlled. Confidential customer data shall be protected in accordance with all contracts and commitments. Customer data shall not be used for testing purposes without the explicit permission of the data owner and the &lt;approver of use of customer data as test data, e.g., VP of Engineering&gt; .
+Test data shall be selected carefully, protected and controlled. Confidential customer data shall be protected in accordance with all contracts and commitments. Customer data shall not be used for testing purposes without the explicit permission of the data owner and the {{customer_test_data_approver}}.
 
 ## Acquisition of Third-Party Systems and Software
 
@@ -124,11 +150,11 @@ Software developers shall be provided with secure development training appropria
 
 ## Exceptions
 
-Requests for an exception to this Policy must be submitted to the &lt;approver of exceptions to this policy, e.g., VP of Engineering&gt;  for approval.
+Requests for an exception to this Policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;receiver of reported violations to this policy, e.g., VP of Engineering&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 <hr />
 

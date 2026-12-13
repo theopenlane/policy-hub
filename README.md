@@ -29,10 +29,28 @@ A good rule-of-thumb is to keep your language at a high enough level such that i
 1. All files should be in valid markdown
 1. Organization name placeholder `{{company_name}}` can be used, and when uploaded into Openlane, it will be replaced with the organization's name
 1. Frontmatter should include a minimum of `title`
+1. Other fill-ins are declared under `variables` in the frontmatter and used in the body as `{{key}}`. When uploaded into Openlane, each is replaced with its `hint` in angle brackets so it can be filled in, or its `default` when there is no hint
+1. Optional sections are wrapped in `{{#if key}}` and `{{/if}}`, each on its own line, where `key` is a `boolean` variable. The section is kept when the value is `true`, and removed when it is `false`, missing, or anything else (use `true` or `false` only, not `yes` or `no`). A section whose key is not declared is kept. Sections cannot be nested. Keep the `[Optional]` label inside the section
 1. All policies should include:
     1. Purpose and Scope
     1. Background
     1. Policy Details
+
+```yaml
+variables:
+  - key: access_review_frequency
+    question: "How often are user access rights reviewed?"
+    hint: "frequency of access reviews, e.g., quarterly"
+    type: select # text, select, or boolean
+    options:
+      - "monthly"
+      - "quarterly"
+    default: "quarterly"
+  - key: uses_vpn
+    question: "Do you require a VPN?"
+    type: boolean
+    default: true
+```
 
 > [!TIP]
 > Use the `template.md` as a starting place to follow the same format as other policies

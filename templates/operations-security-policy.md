@@ -9,6 +9,63 @@ satisfies:
     - A1.2
 tags:
     - security
+variables:
+  - key: customer_data_use_approver
+    question: "Who approves using production customer data outside production?"
+    hint: "approver of the use of customer data, e.g., VP of Customer Support"
+    type: text
+    default: "VP of Customer Support"
+  - key: backup_location
+    question: "Where are backups stored relative to production?"
+    hint: "describe specific requirements for separate region or availability zone"
+    type: text
+    default: "in a separate region or availability zone"
+  - key: backup_frequency
+    question: "How often do backups run?"
+    hint: "frequency of backups, e.g., daily"
+    type: select
+    options:
+      - "hourly"
+      - "daily"
+      - "weekly"
+    default: "daily"
+  - key: vulnerability_sources
+    question: "How do you find vulnerabilities?"
+    hint: "vulnerability scanning, penetration tests, review of external vendor alerts, and the bug bounty program"
+    type: text
+    default: "vulnerability scanning, penetration tests, and review of external vendor alerts"
+  - key: vuln_scan_frequency
+    question: "How often are public-facing systems scanned for vulnerabilities?"
+    hint: "frequency of vulnerability scans, e.g., monthly"
+    type: select
+    options:
+      - "weekly"
+      - "monthly"
+      - "quarterly"
+    default: "monthly"
+  - key: vulnerability_owner
+    question: "Which departments evaluate vulnerability severity?"
+    hint: "IT and Engineering"
+    type: text
+    default: "IT and Engineering"
+  - key: uses_data_masking
+    question: "Do you mask data based on risk?"
+    type: boolean
+    default: true
+  - key: uses_vpn
+    question: "Do you require a VPN?"
+    type: boolean
+    default: true
+  - key: exception_approver
+    question: "Who approves exceptions to this policy?"
+    hint: "approver of exceptions to this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
+  - key: violation_contact
+    question: "Who receives reports of violations of this policy?"
+    hint: "person who should receive reports of violations of this policy, e.g., IT Manager"
+    type: text
+    default: "IT Manager"
 ---
 
 ## Purpose
@@ -97,7 +154,7 @@ Usage Rules and Guidelines:
 
 ### Separation of Development, Staging and Production Environments <sup>2</sup>
 
-Development and staging environments shall be strictly segregated from production SaaS environments to reduce the risks of unauthorized access or changes to the operational environment. Confidential production customer data must not be used in development or test environments without the express approval of the &lt;approver of the use of customer data, e.g., VP of Customer Support&gt; .
+Development and staging environments shall be strictly segregated from production SaaS environments to reduce the risks of unauthorized access or changes to the operational environment. Confidential production customer data must not be used in development or test environments without the express approval of the {{customer_data_use_approver}}.
 
 Refer to the Data Management Policy <sup>3</sup> for a description of Confidential data. If production customer data is approved for use in the course of development or testing, it shall be scrubbed of any such sensitive information whenever feasible.
 
@@ -123,11 +180,11 @@ It is a violation of company policy to disable or alter the configuration of ant
 
 The need for backups of systems, databases, information and data shall be considered and appropriate backup processes shall be designed, planned and implemented. Backup procedures must include procedures for maintaining and recovering customer data in accordance with documented SLAs <sup>5</sup>. Security measures to protect backups shall be designed and applied in accordance with the confidentiality or sensitivity of the data. Backup copies of information, software and system images shall be taken regularly to protect against loss of data. Backups and restore capabilities shall be periodically tested, not less than annually.
 
-Backups must be stored separately (&lt;describe specific requirements for separate region or availability zone&gt; ) from the production data location.
+Backups must be stored separately ({{backup_location}}) from the production data location.
 
 {{company_name}} does not regularly backup user devices like laptops. Users are expected to store critical files and information in company-sanctioned file storage repositories.
 
-Backups are configured to run &lt;frequency of backups, e.g., daily&gt;  on in-scope systems. The backup schedules are maintained within the backup application software.
+Backups are configured to run {{backup_frequency}} on in-scope systems. The backup schedules are maintained within the backup application software.
 
 A backup restore test should be performed at least annually to validate the backup data and backup process.
 
@@ -186,13 +243,13 @@ Feedback: Cultivate continuous improvement by leveraging feedback for policy enh
 
 ## Technical Vulnerability Management <sup>7</sup>
 
-Information about technical vulnerabilities of information systems being used shall be obtained in a timely fashion, the organization's exposure to such vulnerabilities shall be evaluated, and appropriate measures taken to address the associated risk. A variety of methods shall be used to obtain information about technical vulnerabilities, including &lt;vulnerability scanning, penetration tests, review of external vendor alerts, and the bug bounty program&gt; .
+Information about technical vulnerabilities of information systems being used shall be obtained in a timely fashion, the organization's exposure to such vulnerabilities shall be evaluated, and appropriate measures taken to address the associated risk. A variety of methods shall be used to obtain information about technical vulnerabilities, including {{vulnerability_sources}}.
 
-Vulnerability scans shall be performed on public-facing systems in the production environment at least {{frequency}}.
+Vulnerability scans shall be performed on public-facing systems in the production environment at least {{vuln_scan_frequency}}.
 
 Penetration tests of the applications and production network shall be performed at least annually, and additional scanning and testing shall be performed following major changes to production systems and software.
 
-The &lt;IT and Engineering&gt;  departments shall evaluate the severity of vulnerabilities identified from any source, and if it is determined to be a risk-relevant critical or high-risk vulnerability, a service ticket will be created. The {{company_name}} assessed severity level may differ from the level automatically generated by scanning software or determined by external researchers based on {{company_name}}’s internal knowledge and understanding of technical architecture and real-world impact/exploitability. Tickets are assigned to the system, application, or platform owners for further investigation and/or remediation.
+The {{vulnerability_owner}} departments shall evaluate the severity of vulnerabilities identified from any source, and if it is determined to be a risk-relevant critical or high-risk vulnerability, a service ticket will be created. The {{company_name}} assessed severity level may differ from the level automatically generated by scanning software or determined by external researchers based on {{company_name}}’s internal knowledge and understanding of technical architecture and real-world impact/exploitability. Tickets are assigned to the system, application, or platform owners for further investigation and/or remediation.
 
 Vulnerabilities assessed by {{company_name}} shall be patched or remediated in the following timeframes <sup>8</sup>:
 
@@ -222,7 +279,9 @@ The company shall perform an annual network security assessment that includes a 
 
 ## Data Masking
 
+{{#if uses_data_masking}}
 [Optional] {{company_name}} will implement data masking based on risk or a specific requirement to do so.
+{{/if}}
 
 Techniques Guidance:
 
@@ -244,11 +303,11 @@ Using Data Masking, Pseudonymization, or Anonymization:
 
 ## Exceptions
 
-Requests for an exception to this policy must be submitted to the &lt;approver of exceptions to this policy, e.g., IT Manager&gt;  for approval.
+Requests for an exception to this policy must be submitted to the {{exception_approver}} for approval.
 
 ## Violations & Enforcement
 
-Any known violations of this policy should be reported to the &lt;person who should receive reports of violations of this policy, e.g., IT Manager&gt; . Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
+Any known violations of this policy should be reported to the {{violation_contact}}. Violations of this policy can result in immediate withdrawal or suspension of system and network privileges and/or disciplinary action in accordance with company procedures up to and including termination of employment.
 
 
 
@@ -315,7 +374,9 @@ I. Cloud Hardening
 1. Data Storage and Management
 
 * Data Encryption: Ensure encryption for data at rest and in transit in accordance with the *Cryptography Policy*
+{{#if uses_vpn}}
 * [Optional if requiring VPN] Private Endpoints: Enable private endpoints and VPNs to safeguard against data interception.
+{{/if}}
 * Data Lifecycle Management: Configure backups for customer data repositories.
 
 1. Network Security
